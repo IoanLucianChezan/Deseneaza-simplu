@@ -1,7 +1,7 @@
 /* Service worker — face aplicația să funcționeze și fără internet.
    Păstrează în cache doar fișierele aplicației (nu și YouTube).
    La orice modificare de fișiere, schimbă VERSION ca să se actualizeze la utilizatori. */
-const VERSION = 'v1';
+const VERSION = 'v2';
 const CACHE = 'deseneaza-simplu-' + VERSION;
 const FILES = [
   './',
