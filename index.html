@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>🎨 Desenează simplu</title>
+  <meta name="description" content="Învață să desenezi pas cu pas, cu un creion și puțină imaginație!">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Sari la conținut</a>
+
+  <header class="topbar">
+    <a class="brand" href="#/" aria-label="Desenează simplu — pagina principală">🎨 <span>Desenează simplu</span></a>
+    <nav class="top-actions" aria-label="Profil și premii">
+      <button type="button" class="chip" id="giftBtn" aria-label="Cadouri">
+        <span class="chip-ico" aria-hidden="true">🎁</span><span class="badge" id="giftBadge" hidden>0</span>
+      </button>
+      <span class="chip chip-static" id="diamondChip" role="status" aria-label="Diamante: 0">
+        <span class="chip-ico" aria-hidden="true">💎</span><span id="diamondCount">0</span>
+      </span>
+      <a class="chip chip-profile" id="profileBtn" href="#/profil" aria-label="Profilul meu">
+        <span class="chip-ico" id="avatarIco" aria-hidden="true">🙂</span><span id="profileName" class="pname">Profil</span>
+      </a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- ACASĂ -->
+    <section id="view-home" class="view" aria-labelledby="homeTitle">
+      <div class="hero">
+        <h1 id="homeTitle" tabindex="-1">🎨 Desenează simplu</h1>
+        <p class="sub">„Învață să desenezi pas cu pas, cu un creion și puțină imaginație!”</p>
+        <p id="greet" class="greet" hidden></p>
+      </div>
+
+      <form id="nameCard" class="card name-card" hidden>
+        <label for="nameInput">Cum te cheamă?</label>
+        <div class="name-row">
+          <input id="nameInput" type="text" maxlength="20" autocomplete="off" placeholder="Scrie-ți numele aici">
+          <button class="btn btn-go" type="submit">Salvează</button>
+        </div>
+        <p class="hint">Numele rămâne doar pe acest dispozitiv. Nu îl trimitem nicăieri.</p>
+      </form>
+
+      <h2 class="choose">Alege ce vrei să desenezi!</h2>
+      <div class="cats" role="group" aria-label="Categorii de desene" id="cats"></div>
+      <p><a class="btn btn-shadow" href="#/umbre">🌓 Învață umbrele</a></p>
+      <div id="grid" class="grid" aria-live="polite"></div>
+    </section>
+
+    <!-- LECȚIE -->
+    <section id="view-lesson" class="view" hidden></section>
+
+    <!-- UMBRE -->
+    <section id="view-shadows" class="view" hidden></section>
+
+    <!-- PROFIL -->
+    <section id="view-profile" class="view" hidden></section>
+  </main>
+
+  <footer class="foot">
+    Desenezi pe o foaie adevărată, cu un creion. Aplicația doar te ajută. ✏️
+  </footer>
+
+  <dialog id="dlg" aria-live="polite"></dialog>
+
+  <script src="lessons.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
