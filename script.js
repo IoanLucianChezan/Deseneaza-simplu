@@ -549,4 +549,9 @@
   window.addEventListener('pagehide', cleanupVideo);
   updateHeader();
   route();
+
+  // PWA: funcționare offline (doar pe http/https; pe file:// nu se poate)
+  if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+    window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => { /* ignorăm */ }); });
+  }
 })();

@@ -52,3 +52,12 @@ Apoi deschide `http://localhost:8765`.
   după fiecare schimbare interfața se aliniază la viteza reală a playerului.
 - Playerul folosește `youtube-nocookie.com` și se încarcă doar când copilul apasă „Urmărește videoclipul”.
   Scriptul API (`youtube.com/iframe_api`) este tot de la YouTube; nu se elimină toate prelucrările de date ale YouTube.
+
+## 8. Aplicație instalabilă (PWA)
+- Fișiere: `manifest.webmanifest` (nume, culori, iconițe), `sw.js` (service worker, funcționare offline) și folderul `icons/`.
+- **Pe telefon/tabletă:** deschide adresa aplicației în Chrome (Android) → meniu ⋮ → **Instalează aplicația** / **Adaugă pe ecranul principal**.
+  Pe iPhone/iPad (Safari): butonul Partajare → **Adăugare la ecranul principal**.
+- După prima vizită, desenele și pașii funcționează și fără internet. Videoclipurile au mereu nevoie de internet.
+- Service worker-ul funcționează doar pe `https://` sau `http://localhost`, nu din fișier (`file://`).
+- **Când modifici fișierele aplicației**, schimbă `VERSION` din `sw.js` (ex. `'v2'`), altfel utilizatorii pot vedea versiunea veche din cache.
+- Iconița (foaie cu căsuță și soare desenate, plus un creion) e în `icons/`. Pentru a o înlocui, păstrează aceleași nume și dimensiuni (192, 512, maskable 512, 180 pentru Apple).
